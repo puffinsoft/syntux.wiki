@@ -45,7 +45,9 @@ export default async function page(){
 Cache generated UI by user ID:
 
 ```js
-const cache = new Map();
+import { SchemaNode } from 'getsyntux';
+
+const cache: Map<number, (string | SchemaNode)[]> = new Map();
 export default async function page(){
     const userID = 10;
     const values = { ... };
