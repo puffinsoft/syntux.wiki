@@ -81,7 +81,7 @@ Your `.babelrc` file:
 }
 ```
 
-See the [FAQ](https://github.com/puffinsoft/syntux?tab=readme-ov-file#faq) on why this is needed.
+*syntux* requires the Babel plugin to scan your components at compilation. This provides context for the LLM on how to use them. See the [FAQ](https://github.com/puffinsoft/syntux?tab=readme-ov-file#faq) for a more in-depth explanation.
 
 **step 3**: configure LLM provider.
 
