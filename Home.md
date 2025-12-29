@@ -1,7 +1,7 @@
 <br/>
 
 <p align="center">
-    <img width="400" alt="wiki" src="https://github.com/user-attachments/assets/5f00e15d-25ee-4aa0-8c6b-463ba2e480ca" />
+    <img width="350" alt="wiki" src="https://github.com/user-attachments/assets/9874a7cf-ec4f-40af-91d0-a4c2cff8f3ac" />
 </p>
 
 <p align="center">
