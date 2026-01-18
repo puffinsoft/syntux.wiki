@@ -2,22 +2,27 @@ These are answers to more in-depth questions you may have as a developer.
 
 ---
 
-### ⚠️ IMPORTANT: Handling untrusted input / Reducing input token count
+### Handling untrusted input / Large arrays
+
+> [!NOTE]
+> Use `skeletonize` sparingly.
+>
+> By stripping out property values, you limit the context and creativity of the model. In general, only use it for large arrays or untrusted input.
 
 By default, the `value` you provide is stringified **in its entirety** and passed to the LLM.
 
 This is OK for most applications, but **NOT OK** for user inputs of **unknown size**, or for **arrays of large sizes**.
 
-In order to solve this problem, you must **generate a skeleton** of the input with the `skeletonize` function.
+In order to solve this problem, you must **generate a skeleton** of the input with the `skeletonize` parameter.
 
 ```jsx
 import { skeletonize } from 'getsyntux';
 
 const myArrayToDisplay = [ ... 1000 items ... ];
-<GeneratedUI value={ skeletonize(myArrayToDisplay) } model={ ... } />
+<GeneratedUI value={ myArrayToDisplay } skeletonize={true} model={ ... } />
 ```
 
-The `skeletonize` function preserves the type information about the object **only**. It provides the LLM with just enough information to bind to the relevant properties.
+The `skeletonize` prop preserves the type information about the object **only**. It provides the LLM with just enough information to bind to the relevant properties.
 
 It does so by preserving only property names of the object you pass in. For instance:
 
