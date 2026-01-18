@@ -2,7 +2,7 @@ These are answers to more in-depth questions you may have as a developer.
 
 ---
 
-### ⚠️ IMPORTANT: Handling unsafe input / Reducing input token count
+### ⚠️ IMPORTANT: Handling untrusted input / Reducing input token count
 
 By default, the `value` you provide is stringified **in its entirety** and passed to the LLM.
 
