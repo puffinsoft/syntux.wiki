@@ -1,0 +1,64 @@
+These are answers to more in-depth questions you may have as a developer.
+
+---
+
+### ⚠️ IMPORTANT: Handling unsafe input / Reducing input token count
+
+By default, the `value` you provide is stringified **in its entirety** and passed to the LLM.
+
+This is OK for most applications, but **NOT OK** for user inputs of **unknown size**, or for **arrays of large sizes**.
+
+In order to solve this problem, you must **generate a skeleton** of the input with the `skeletonize` function.
+
+```
+import { skeletonize } from 'getsyntux';
+
+const myArrayToDisplay = [ ... 1000 items ... ];
+<GeneratedUI value={ skeletonize(myArrayToDisplay) } model={ ... } />
+```
+
+The `skeletonize` function preserves the type information about the object **only**. It provides the LLM with just enough information to bind to the relevant properties.
+
+It does so by preserving only property names of the object you pass in. For instance:
+
+```json
+// input
+{
+  "prop1": "unsafe input here",
+  "prop2": "unsafe input here",
+  "prop3": [
+    { "abc": "hello", "def": "world" },
+    { "abc": "monte", "def": "carlo" },
+  ]
+}
+// skeletonized
+{
+  "prop1": "string",
+  "prop2": "string",
+  "prop3": [
+    { "abc": "string", "def": "string" },
+  ],
+  "prop4": { "nestedProp": "string" }
+}
+```
+
+Notice how arrays have their size reduced to 1, with the one remaining element containing the type definition of all items in the array.
+
+---
+
+### How expensive is this?
+
+Use this table to estimate costs:
+
+| Provider  | Model              | Generations per $5 | Recommended?  |
+|-----------|--------------------|--------------------|---------------|
+| Anthropic | Opus 4.5           | 1,000              | ❌ overkill    |
+| Anthropic | Sonnet 4.5         | 1,667              | ❌ overkill    |
+| OpenAI    | GPT 5.2            | 2,860              | ❌ overkill    |
+| OpenAI    | GPT 5.2 Mini       | 20,000             | ✓ good |
+| Google    | Gemini Pro Preview | 2,500              | ❌ overkill    |
+| Google    | Gemini Flash Flash | 10,000             | ✓ good        |
+
+The system prompt is 1k tokens (1.02k to be exact).
+
+You may find that the cost is even less, as some providers (OpenAI, Google, Anthropic) will cache the system prompt.
