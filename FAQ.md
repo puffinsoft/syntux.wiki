@@ -16,8 +16,6 @@ This is OK for most applications, but **NOT OK** for user inputs of **unknown si
 In order to solve this problem, you must **generate a skeleton** of the input with the `skeletonize` parameter.
 
 ```jsx
-import { skeletonize } from 'getsyntux';
-
 const myArrayToDisplay = [ ... 1000 items ... ];
 <GeneratedUI value={ myArrayToDisplay } skeletonize={true} model={ ... } />
 ```
