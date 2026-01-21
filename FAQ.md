@@ -32,7 +32,8 @@ It does so by preserving only property names of the object you pass in. For inst
   "prop3": [
     { "abc": "hello", "def": "world" },
     { "abc": "monte", "def": "carlo" },
-  ]
+  ],
+  "prop4": { "nestedProp": "unsafe input here" }
 }
 // skeletonized
 {
