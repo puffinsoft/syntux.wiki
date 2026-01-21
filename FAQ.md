@@ -54,7 +54,16 @@ Notice how arrays have their size reduced to 1, with the one remaining element c
 
 ### How expensive is this?
 
-Use this table to estimate costs:
+*syntux* is **very efficient** when it comes to tokens.
+
+**Output tokens**:
+- it **does not hardcode** values. Instead, it **binds** to properties of the `value`.
+- it has **built-in** iterators to avoid repetition, handling large arrays with ease.
+
+**Input tokens**:
+- with skeletonization (see question above), it can reduce any input to a trivial size.
+
+#### Cost estimation table:
 
 | Provider  | Model              | Generations per $5 | Recommended?  |
 |-----------|--------------------|--------------------|---------------|
