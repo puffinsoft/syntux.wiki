@@ -74,6 +74,8 @@ Notice how arrays have their size reduced to 1, with the one remaining element c
 | Google    | Gemini Pro Preview | 2,500              | ❌ overkill    |
 | Google    | Gemini Flash Flash | 10,000             | ✓ good        |
 
+Assuming you have 20,000 DAUs, regenerating the UI once every week, you would incur a cost of $15 per month. That's probably less than the cost of hosting.
+
 The system prompt is 1k tokens (1.02k to be exact).
 
 You may find that the cost is even less, as some providers (OpenAI, Google, Anthropic) will cache the system prompt.
