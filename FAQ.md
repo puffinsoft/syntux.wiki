@@ -13,6 +13,8 @@ By default, the `value` you provide is stringified **in its entirety** and passe
 
 This is OK for most applications, but **NOT OK** for user inputs of **unknown size**, or for **arrays of large sizes**.
 
+**Why?** Large arrays will consume large amounts of tokens. Untrusted inputs can do the same, or perform prompt injection attacks.
+
 In order to solve this problem, you must **generate a skeleton** of the input with the `skeletonize` parameter.
 
 ```jsx
