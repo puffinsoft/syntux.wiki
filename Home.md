@@ -14,6 +14,6 @@
 select a version
 </h3>
 <p align="center">
-<a href="https://github.com/puffinsoft/syntux/wiki/v0.4.x"><b>latest</b> (v0.4.x)</a> • 
+<a href="https://github.com/puffinsoft/syntux/wiki/v0.5.x"><b>latest</b> (v0.5.x)</a> •  <a href="https://github.com/puffinsoft/syntux/wiki/v0.4.x">v0.4.x</a> • 
 <a href="https://github.com/puffinsoft/syntux/wiki/v0.3.x">v0.3.x</a> • <a href="https://github.com/puffinsoft/syntux/wiki/v0.2.x">v0.2.x</a> • <a href="https://github.com/puffinsoft/syntux/wiki/v0.1.x">v0.1.x</a>
 </p>
