@@ -11,5 +11,6 @@
 ---
 
 <p align="center">
+our wiki has moved to:
 <a href="https://docs.getsyntux.com/">docs.getsyntux.com</a>
 </p>
